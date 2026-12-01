@@ -1,0 +1,58 @@
+---
+layout: default
+---
+<main class="app">
+  <header class="brand">
+    <h1>Roulettio</h1>
+    <p class="tagline">{{ site.description }}</p>
+  </header>
+
+  <section class="stage" aria-label="Wheel">
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" role="img" aria-label="Roulette wheel"></canvas>
+      <button id="spin" class="spin-btn" type="button">SPIN</button>
+    </div>
+    <p id="hint" class="hint"></p>
+  </section>
+
+  <section class="panel" aria-label="Items">
+    <form id="add-form" class="add-row" autocomplete="off">
+      <input id="add-input" type="text" maxlength="60" placeholder="Add an item…" aria-label="New item">
+      <button type="submit" class="btn btn-accent">Add</button>
+    </form>
+
+    <ul id="items" class="items"></ul>
+    <p id="empty" class="empty" hidden>No items yet. Add a few to spin.</p>
+
+    <div class="bulk" id="bulk" hidden>
+      <label for="bulk-text" class="label">One item per line</label>
+      <textarea id="bulk-text" rows="8"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="bulk-append">Append</button>
+        <button type="button" class="btn btn-accent" id="bulk-replace">Replace list</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn" id="bulk-toggle" aria-expanded="false" aria-controls="bulk">Bulk edit</button>
+      <button type="button" class="btn btn-danger" id="clear">Clear all</button>
+    </div>
+
+    <div class="options">
+      <label class="check"><input type="checkbox" id="remove-winner"> Remove winner after spin</label>
+      <label class="check"><input type="checkbox" id="muted"> Mute sounds</label>
+    </div>
+  </section>
+
+  <div id="result" class="result" hidden>
+    <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+      <p class="result-label">The wheel says</p>
+      <h2 id="result-title" class="result-name"></h2>
+      <button type="button" class="btn btn-accent" id="result-close">OK</button>
+    </div>
+  </div>
+
+  <div id="live" class="sr-only" aria-live="polite"></div>
+  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+</main>

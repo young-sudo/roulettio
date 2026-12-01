@@ -1,0 +1,13 @@
+title: Roulettio
+description: Write your options, spin the wheel, let fate decide.
+baseurl: "/roulettio"
+url: ""
+markdown: kramdown
+sass:
+  style: compressed
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle
