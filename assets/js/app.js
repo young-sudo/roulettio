@@ -185,5 +185,31 @@
     }
   });
 
+  // ---------- Theme ----------
+  const THEME_KEY = "roulettio:theme";
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeToggle = $("theme-toggle");
+  const root = document.documentElement;
+
+  function currentTheme() {
+    return root.dataset.theme || (darkQuery.matches ? "dark" : "light");
+  }
+
+  function syncTheme() {
+    const dark = currentTheme() === "dark";
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeToggle.setAttribute("aria-label", dark ? "Light mode" : "Dark mode");
+    wheel.draw();
+  }
+
+  themeToggle.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+    syncTheme();
+  });
+  darkQuery.addEventListener("change", syncTheme);
+
   render();
+  syncTheme();
 })();

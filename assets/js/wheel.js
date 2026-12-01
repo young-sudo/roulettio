@@ -19,7 +19,7 @@
     const v = parseInt(hex.slice(1), 16);
     const lin = (x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); };
     const L = 0.2126 * lin(v >> 16) + 0.7152 * lin((v >> 8) & 255) + 0.0722 * lin(v & 255);
-    return L > 0.3 ? "#111111" : "#ffffff";
+    return L > 0.3 ? "#2B2A28" : "#F2EBDD";
   }
 
   // Cryptographically random integer in [0, n).
@@ -49,6 +49,7 @@
       this.resize = this.resize.bind(this);
       window.addEventListener("resize", this.resize);
       this.resize();
+      if (document.fonts) document.fonts.ready.then(() => this.draw());
     }
 
     setItems(items) {
@@ -81,6 +82,9 @@
       if (!size) return;
       const r = size / 2;
       c.clearRect(0, 0, size, size);
+      const css = getComputedStyle(document.documentElement);
+      const bg = css.getPropertyValue("--bg").trim() || "#ffffff";
+      const empty = css.getPropertyValue("--wheel-empty").trim() || "#ececec";
       c.save();
       c.translate(r, r);
 
@@ -88,7 +92,7 @@
       if (!n) {
         c.beginPath();
         c.arc(0, 0, r, 0, TAU);
-        c.fillStyle = "#20232b";
+        c.fillStyle = empty;
         c.fill();
         c.restore();
         return;
@@ -96,7 +100,7 @@
 
       const seg = TAU / n;
       const fontSize = Math.max(11, Math.min(r * 0.085, (r * seg) * 0.42));
-      c.font = `600 ${fontSize}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+      c.font = `500 ${fontSize}px "DM Sans", system-ui, sans-serif`;
       c.textBaseline = "middle";
       c.textAlign = "right";
 
@@ -111,7 +115,7 @@
         c.fillStyle = this.colors[i];
         c.fill();
         if (n > 1) {
-          c.strokeStyle = "rgba(14,15,19,.55)";
+          c.strokeStyle = bg;
           c.lineWidth = Math.max(1, r * 0.006);
           c.stroke();
         }
@@ -127,7 +131,7 @@
       // Inner ring behind the spin button.
       c.beginPath();
       c.arc(0, 0, r * 0.13, 0, TAU);
-      c.fillStyle = "#0e0f13";
+      c.fillStyle = bg;
       c.fill();
       c.restore();
     }

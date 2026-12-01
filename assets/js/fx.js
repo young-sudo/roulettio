@@ -43,7 +43,7 @@
   };
 
   // ---------- Confetti ----------
-  const COLORS = ["#E10600", "#FFC300", "#00B140", "#1F4FFF", "#FF2E93", "#FF7A00", "#8A2BE2", "#00C2D1"];
+  const COLORS = ["#C8553D", "#E0A458", "#588B8B", "#2F4858", "#93A87F", "#D98E73", "#6B4E71", "#C9B79C"];
 
   function burst(canvas, count) {
     const c = canvas.getContext("2d");
